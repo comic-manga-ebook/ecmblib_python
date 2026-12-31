@@ -5,7 +5,8 @@ from PIL import Image
 # you have to delete this if ecmblib is installed as a module
 import path
 import sys
-directory = path.Path(__file__).abspath()
+import os
+directory = path.Path(os.path.abspath(__file__))
 sys.path.append(str(directory.parent.parent.parent) + '/src/')
 
 

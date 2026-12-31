@@ -28,7 +28,7 @@ from PIL import Image
 
 # only for relative import if you cloned the project
 import sys
-directory = path.Path(__file__).abspath()
+directory = path.Path(os.path.abspath(__file__))
 sys.path.append(str(directory.parent.parent) + '/src/')
 
 from ecmblib import ecmbBook, ecmbUtils, ecmbContentImage, ecmbException, BOOK_TYPE, AUTHOR_ROLE, EDITOR_ROLE, CONTENT_WARNING, BASED_ON_TYPE, TARGET_SIDE
@@ -39,8 +39,8 @@ class testEcmb(unittest.TestCase):
     _source_dir = None
 
     def setUp(self):
-        self._test_filename = str(path.Path(__file__).abspath().parent) + '\\testfile.ecmb'
-        self._source_dir = str(path.Path(__file__).abspath().parent) + '\\source_images\\'
+        self._test_filename = str(path.Path(os.path.abspath(__file__)).parent) + '\\testfile.ecmb'
+        self._source_dir = str(path.Path(os.path.abspath(__file__)).parent) + '\\source_images\\'
 
 
     def test_metadata(self):

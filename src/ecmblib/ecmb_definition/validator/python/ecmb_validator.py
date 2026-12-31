@@ -45,7 +45,7 @@ class ecmbValidator():
 
     def __init__(self, error_callback: Callable = None):
 
-        self._validator_path = path.Path(__file__).abspath().parent + '/'
+        self._validator_path = path.Path(os.path.abspath(__file__)).parent + '/'
         self.error_callback = error_callback
         self._load_config()
         
